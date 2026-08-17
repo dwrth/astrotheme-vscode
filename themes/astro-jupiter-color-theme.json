@@ -839,7 +839,7 @@
         "string.quoted.docstring"
       ],
       "settings": {
-        "foreground": "#467118",
+        "foreground": "#937C7A",
         "fontStyle": "italic"
       }
     },
@@ -1099,11 +1099,19 @@
     {
       "name": "Tag",
       "scope": [
-        "entity.name.tag",
-        "punctuation.definition.tag"
+        "entity.name.tag"
       ],
       "settings": {
         "foreground": "#A13F37"
+      }
+    },
+    {
+      "name": "Tag delimiter",
+      "scope": [
+        "punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "#815654"
       }
     },
     {
@@ -1538,12 +1546,28 @@
     {
       "name": "TODO",
       "scope": [
-        "keyword.other.unit",
-        "keyword.todo",
-        "storage.type.class.jsdoc"
+        "keyword.todo"
       ],
       "settings": {
         "foreground": "#AC7300"
+      }
+    },
+    {
+      "name": "Unit",
+      "scope": [
+        "keyword.other.unit"
+      ],
+      "settings": {
+        "foreground": "#007652"
+      }
+    },
+    {
+      "name": "JSDoc type",
+      "scope": [
+        "storage.type.class.jsdoc"
+      ],
+      "settings": {
+        "foreground": "#805C00"
       }
     },
     {

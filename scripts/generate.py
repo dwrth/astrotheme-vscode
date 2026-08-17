@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = ROOT / "themes"
 
-# Palettes from https://github.com/AstroNvim/astrotheme (GPL-3.0).
-# UI/syntax: lua/astrotheme/palettes. ANSI: extras/ghostty.
+# Palettes from AstroNvim/astrotheme lua/astrotheme/palettes (GPL-3.0).
+# Terminal ANSI matches nvim: term.* derived from syntax/ui via lighten/darken.
 PALETTES = [
     {
         "id": "astro-dark",
@@ -55,24 +55,6 @@ PALETTES = [
             "text_inactive": "#494D56",
             "text_match": "#E0E0EE",
             "prompt": "#21242A",
-        },
-        "term": {
-            "black": "#111317",
-            "bright_black": "#34363A",
-            "red": "#FF838B",
-            "bright_red": "#FFA6AE",
-            "green": "#87C05F",
-            "bright_green": "#AAE382",
-            "yellow": "#DFAB25",
-            "bright_yellow": "#FFCE48",
-            "blue": "#5EB7FF",
-            "bright_blue": "#81DAFF",
-            "purple": "#DD97F1",
-            "bright_purple": "#FFBAFF",
-            "cyan": "#4AC2B8",
-            "bright_cyan": "#6DE5DB",
-            "white": "#9B9FA9",
-            "bright_white": "#D0D3DE",
         },
     },
     {
@@ -120,24 +102,6 @@ PALETTES = [
             "text_match": "#17191C",
             "prompt": "#F0F0F1",
         },
-        "term": {
-            "black": "#E1E2E4",
-            "bright_black": "#B9BABC",
-            "red": "#990000",
-            "bright_red": "#C12828",
-            "green": "#345E00",
-            "bright_green": "#5C8628",
-            "yellow": "#7300B8",
-            "bright_yellow": "#9B28E0",
-            "blue": "#00508A",
-            "bright_blue": "#2878B2",
-            "purple": "#9E007C",
-            "bright_purple": "#C628A4",
-            "cyan": "#00615B",
-            "bright_cyan": "#288983",
-            "white": "#737474",
-            "bright_white": "#595959",
-        },
     },
     {
         "id": "astro-mars",
@@ -183,24 +147,6 @@ PALETTES = [
             "text_inactive": "#68545B",
             "text_match": "#FFEEEE",
             "prompt": "#281E22",
-        },
-        "term": {
-            "black": "#281E22",
-            "bright_black": "#41383A",
-            "red": "#DF8489",
-            "bright_red": "#FFA7AC",
-            "green": "#84A860",
-            "bright_green": "#A7CB83",
-            "yellow": "#C3963D",
-            "bright_yellow": "#E6B960",
-            "blue": "#4FA9C6",
-            "bright_blue": "#72CCE9",
-            "purple": "#CD87BA",
-            "bright_purple": "#F0AADD",
-            "cyan": "#4FAD97",
-            "bright_cyan": "#72D0BA",
-            "white": "#8B7079",
-            "bright_white": "#C8D5DF",
         },
     },
     {
@@ -248,24 +194,6 @@ PALETTES = [
             "text_match": "#D04F4E",
             "prompt": "#D8D6D5",
         },
-        "term": {
-            "black": "#D8D6D5",
-            "bright_black": "#B0AEAD",
-            "red": "#A13F37",
-            "bright_red": "#C9675F",
-            "green": "#467118",
-            "bright_green": "#6E9940",
-            "yellow": "#805C00",
-            "bright_yellow": "#A88428",
-            "blue": "#006E89",
-            "bright_blue": "#2896B1",
-            "purple": "#90437A",
-            "bright_purple": "#B86BA2",
-            "cyan": "#007652",
-            "bright_cyan": "#289E7A",
-            "white": "#9E7876",
-            "bright_white": "#8B605E",
-        },
     },
 ]
 
@@ -277,6 +205,46 @@ def _rgb(hex_color: str) -> tuple[int, int, int]:
 
 def _hex(r: float, g: float, b: float) -> str:
     return f"#{round(r):02X}{round(g):02X}{round(b):02X}"
+
+
+def shift(hex_color: str, amount: int) -> str:
+    """Match astrotheme Color.lighten / Color.darken (add amount per channel, clamp)."""
+    return _hex(*[max(0, min(255, c + amount)) for c in _rgb(hex_color)])
+
+
+def term_colors(p: dict) -> dict:
+    """nvim palettes/*.lua terminal block."""
+    ui, syn = p["ui"], p["syntax"]
+    dark = p["type"] == "dark"
+    delta = 35 if dark else 40
+    black = ui["tabline"]
+    if dark:
+        bright_black_src = ui["base"] if p["id"] == "astro-mars" else ui["tabline"]
+        bright_black = shift(bright_black_src, delta)
+        bright_white = shift(syn["text"], 35)
+    else:
+        bright_black = shift(black, -40)
+        bright_white = shift(syn["text"], 10)
+    return {
+        "black": black,
+        "bright_black": bright_black,
+        "red": syn["red"],
+        "bright_red": shift(syn["red"], delta),
+        "green": syn["green"],
+        "bright_green": shift(syn["green"], delta),
+        "yellow": syn["yellow"],
+        "bright_yellow": shift(syn["yellow"], delta),
+        "blue": syn["blue"],
+        "bright_blue": shift(syn["blue"], delta),
+        "purple": syn["purple"],
+        "bright_purple": shift(syn["purple"], delta),
+        "cyan": syn["cyan"],
+        "bright_cyan": shift(syn["cyan"], delta),
+        "white": ui["text"],
+        "bright_white": bright_white,
+        "background": ui["base"],
+        "foreground": ui["text"],
+    }
 
 
 def blend(src: str, dst: str, amount: float) -> str:
@@ -588,8 +556,8 @@ def workbench(p: dict) -> dict:
         "keybindingLabel.foreground": ui["text_active"],
         "keybindingLabel.border": ui["border"],
         "keybindingLabel.bottomBorder": ui["border"],
-        "terminal.background": ui["base"],
-        "terminal.foreground": ui["text"],
+        "terminal.background": term["background"],
+        "terminal.foreground": term["foreground"],
         "terminal.ansiBlack": term["black"],
         "terminal.ansiRed": term["red"],
         "terminal.ansiGreen": term["green"],
@@ -1081,7 +1049,7 @@ def token_colors(p: dict) -> list[dict]:
         _scope(
             "Doc comment",
             ["comment.block.documentation", "string.quoted.docstring"],
-            syn["green"],
+            syn["comment"],
             fontStyle="italic",
         ),
         _scope(
@@ -1250,7 +1218,8 @@ def token_colors(p: dict) -> list[dict]:
             ],
             syn["yellow"],
         ),
-        _scope("Tag", ["entity.name.tag", "punctuation.definition.tag"], syn["red"]),
+        _scope("Tag", ["entity.name.tag"], syn["red"]),
+        _scope("Tag delimiter", ["punctuation.definition.tag"], syn["text"]),
         _scope(
             "Tag attribute",
             [
@@ -1460,11 +1429,9 @@ def token_colors(p: dict) -> list[dict]:
             ["markup.ignored", "markup.untracked"],
             ui["text_inactive"],
         ),
-        _scope(
-            "TODO",
-            ["keyword.other.unit", "keyword.todo", "storage.type.class.jsdoc"],
-            ui["yellow"],
-        ),
+        _scope("TODO", ["keyword.todo"], ui["yellow"]),
+        _scope("Unit", ["keyword.other.unit"], syn["cyan"]),
+        _scope("JSDoc type", ["storage.type.class.jsdoc"], syn["yellow"]),
         _scope(
             "Special comment",
             [
@@ -1523,6 +1490,7 @@ def semantic_tokens(p: dict) -> dict:
 
 
 def theme_json(p: dict) -> dict:
+    p = {**p, "term": term_colors(p)}
     return {
         "name": p["label"],
         "type": p["type"],
@@ -1561,11 +1529,9 @@ def main() -> None:
     THEMES.mkdir(parents=True, exist_ok=True)
     for p in PALETTES:
         path = THEMES / f"{p['id']}-color-theme.json"
-        colors = workbench(p)
         data = theme_json(p)
-        data["colors"] = colors
         path.write_text(json.dumps(data, indent=2) + "\n")
-        print(f"wrote {path.relative_to(ROOT)} ({len(colors)} workbench keys)")
+        print(f"wrote {path.relative_to(ROOT)} ({len(data['colors'])} workbench keys)")
     pkg = ROOT / "package.json"
     pkg.write_text(json.dumps(package_json(), indent=2) + "\n")
     print(f"wrote {pkg.relative_to(ROOT)}")
