@@ -11,8 +11,6 @@ Port of [AstroNvim/astrotheme](https://github.com/AstroNvim/astrotheme) palettes
 | **AstroMars** | dark, warm |
 | **AstroJupiter** | light, warm |
 
-Syntax + UI colors follow astrotheme groups (`syntax.lua`, `treesitter.lua`, `base.lua`, `lsp.lua`). ANSI terminal colors match official Ghostty extras.
-
 ## Install (Cursor)
 
 ```sh
