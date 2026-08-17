@@ -1,0 +1,45 @@
+{
+  "name": "astrotheme",
+  "displayName": "AstroTheme",
+  "description": "AstroNvim AstroTheme palettes for VS Code and Cursor (AstroDark, AstroLight, AstroMars, AstroJupiter).",
+  "version": "0.1.0",
+  "publisher": "astrotheme",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "astrotheme",
+    "astronvim",
+    "dark",
+    "light"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "AstroDark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/astro-dark-color-theme.json"
+      },
+      {
+        "label": "AstroLight",
+        "uiTheme": "vs",
+        "path": "./themes/astro-light-color-theme.json"
+      },
+      {
+        "label": "AstroMars",
+        "uiTheme": "vs-dark",
+        "path": "./themes/astro-mars-color-theme.json"
+      },
+      {
+        "label": "AstroJupiter",
+        "uiTheme": "vs",
+        "path": "./themes/astro-jupiter-color-theme.json"
+      }
+    ]
+  }
+}
