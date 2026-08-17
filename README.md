@@ -2,8 +2,6 @@
 
 Port of [AstroNvim/astrotheme](https://github.com/AstroNvim/astrotheme) palettes to VS Code and Cursor.
 
-Ghostty themes already ship upstream: [`extras/ghostty`](https://github.com/AstroNvim/astrotheme/tree/main/extras/ghostty).
-
 ## Palettes
 
 | Theme | Type |
