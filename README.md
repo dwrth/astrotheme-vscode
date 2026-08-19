@@ -2,38 +2,7 @@
 
 Port of [AstroNvim/astrotheme](https://github.com/AstroNvim/astrotheme) palettes to VS Code and Cursor.
 
-## Palettes
-
-| Theme | Type |
-| --- | --- |
-| **AstroDark** | dark (default) |
-| **AstroLight** | light |
-| **AstroMars** | dark, warm |
-| **AstroJupiter** | light, warm |
-
-## Install (Cursor)
-
-```sh
-ln -sfn "$(pwd)" ~/.cursor/extensions/astrotheme-0.1.0
-```
-
-Reload window (`Developer: Reload Window`). Then **Color Theme** → `AstroDark` (or Light / Mars / Jupiter).
-
-Or: Command Palette → **Developer: Install Extension from Location…** → this folder.
-
-## Install (VS Code)
-
-```sh
-ln -sfn "$(pwd)" ~/.vscode/extensions/astrotheme-0.1.0
-```
-
-Reload. **Color Theme** → `AstroDark`.
-
-## Regenerate
-
-```sh
-python3 scripts/generate.py
-```
+### This port has now been merged into the official AstroTheme repo: https://github.com/AstroNvim/astrotheme/pull/181
 
 ## License
 
